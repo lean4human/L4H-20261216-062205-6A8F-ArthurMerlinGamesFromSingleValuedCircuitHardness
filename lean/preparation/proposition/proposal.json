@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "under hardness assumptions",
+      "id": "hardness",
+      "lean_fragment": "svHard →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{AM}= \\mathcal{NP}",
+      "id": "equality",
+      "lean_fragment": "publicCoin L ↔ nondetPoly L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[MV99]",
+      "id": "reference",
+      "lean_fragment": "agreesAM H n c → c.length ≥ 2 ^ (n / d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b32d16cfb629805216c9e10561323f6f7e1b0a89",
+  "reading": {
+    "en": {
+      "contribution": "A formal proof would isolate the precise circuit assumption sufficient to remove public randomness.",
+      "credit": "Peter Bro Miltersen and N. V. Vinodchandran prove this implication by constructing hitting sets. Open Problem Garden cites their result in the discussion.",
+      "motivation": "The circuit may guess bits but every flagged output must be correct, even on negative inputs.",
+      "statement": "Suppose there are a language $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ and a constant $\\epsilon>0$ such that for every sufficiently large $n$, every single valued nondeterministic circuit computing $L$ at length $n$ has size at least $2^{\\epsilon n}$. Then $\\mathrm{AM}=\\mathrm{NP}$.",
+      "title": "Derandomizing Arthur Merlin games from single valued circuit lower bounds"
+    },
+    "zh": {
+      "contribution": "形式化证明可以确定消去公开随机性所需的这一充分条件。",
+      "credit": "Peter Bro Miltersen 和 N. V. Vinodchandran 通过构造击中集证明了这个条件结论。Open Problem Garden 的讨论引用了他们的工作。",
+      "motivation": "电路可以猜测额外的位，但每次标志生效时答案都要正确，负例也不例外。",
+      "statement": "设存在语言 $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ 和常数 $\\epsilon>0$，使得对所有充分大的 $n$，每个在长度 $n$ 上计算 $L$ 的单值非确定性电路的规模都至少为 $2^{\\epsilon n}$。则 $\\mathrm{AM}=\\mathrm{NP}$。",
+      "title": "由单值非确定性电路下界去随机化阿瑟梅林博弈"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-062205-6A8F-ArthurMerlinGamesFromSingleValuedCircuitHardness",
+  "review_scope": {
+    "boundary_cases": "A common threshold applies to all larger lengths. Zero guesses are allowed. For an empty word, input padding still provides space for witnesses.",
+    "correspondence": {
+      "conclusion": "The implication quantifies over all binary languages, with the same acceptance conventions as the main question.",
+      "correspondence": "The three input strings are separated by two distinct-from-bit delimiters. A fixed finite stack machine runs in polynomial time in the encoded input length and outputs one Boolean. A common bound of the form (n+2)^d absorbs both string lengths by padding and ignoring surplus bits. This preserves the probabilities and both quantifier orders. The two inequalities count good random strings, with each counted once regardless of how many witnesses work.",
+      "definitions": "An exponential witness and polynomial time in the combined input length encode nondeterministic single exponential time. A computation transcript can be padded to the witness bound. Boolean gate tables give a finite complete basis. Only guessed bits referenced by gates or outputs matter, at most twice the number of gates plus two. A reference beyond the current wires returns a fixed false bit. This can be provided by one additional gate. The circuit size counts the length of its gate list.",
+      "hypotheses": "Any positive real exponent dominates the reciprocal of some positive integer. Conversely floor division by d dominates n divided by twice d for n at least twice d. Constant factor changes of gate basis can thus be absorbed.",
+      "reviewer": "site-review-dDrR0SBVYViNP1T7IW00YGHYDb2lSiWVExR87lwyMlw",
+      "scope": "Use Theorem 5 of the BRICS report cited by title and authors, with a worst case lower bound at every sufficiently large length.",
+      "source_statement": "Suppose there are a language $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ and a constant $\\epsilon>0$ such that for every sufficiently large $n$, every single valued nondeterministic circuit computing $L$ at length $n$ has size at least $2^{\\epsilon n}$. Then $\\mathrm{AM}=\\mathrm{NP}$."
+    },
+    "dependencies": "Finite Boolean words, uniform polynomial time via Mathlib stack machines and counting on finite function types.",
+    "domains": "Binary languages. The assumed hard language and the arbitrary language in the conclusion are quantified separately.",
+    "nonvacuity": "The two output model is realized for the identity bit by an always enabled flag and the input wire. Existence of the hard language is deliberately conditional.",
+    "preparer": "site-publication-b32d16cfb629805216c9e10561323f6f7e1b0a89",
+    "reviewer": "site-review-dDrR0SBVYViNP1T7IW00YGHYDb2lSiWVExR87lwyMlw",
+    "source_sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
+    "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bro Miltersen",
+      "N. V. Vinodchandran"
+    ],
+    "locator": "Open Problem Garden, node 454, Discussion, the result cited as MV99",
+    "path": "README.md",
+    "prior_credit": "Peter Bro Miltersen and N. V. Vinodchandran prove this implication by constructing hitting sets. Open Problem Garden cites their result in the discussion.",
+    "revision": "b32d16cfb629805216c9e10561323f6f7e1b0a89",
+    "sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba"
+  },
+  "source_digest": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
+  "sources": {
+    "README.md": {
+      "sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Card\n\nabbrev WordAM := List Bool\nabbrev LanguageAM := Set WordAM\nabbrev MessageAM (n : ℕ) := Fin n → Bool\nabbrev InputAM := WordAM × WordAM × WordAM\n\ndef serialAM : InputAM → List (Option Bool)\n  | (x, a, b) => (x.map some) ++ (none :: a.map some) ++ (none :: b.map some)\n\ndef polynomialTest (p : InputAM → Bool) : Prop :=\n  Nonempty (Turing.TM2ComputableInPolyTime serialAM (fun bit => [bit]) p)\n\ndef budgetAM (d : ℕ) (x : WordAM) := (x.length + 2) ^ d\n\nnoncomputable def acceptingCoins (p : InputAM → Bool) (x : WordAM) (m : ℕ) : ℕ := by\n  classical\n  let accepts := fun r : MessageAM m =>\n    ∃ a : MessageAM m, p (x, List.ofFn r, List.ofFn a) = true\n  exact (Finset.filter accepts Finset.univ).card\n\ndef publicCoin (L : LanguageAM) : Prop :=\n  ∃ p : InputAM → Bool, polynomialTest p ∧ ∃ d : ℕ, ∀ x : WordAM,\n    let m := budgetAM d x\n    let c := acceptingCoins p x m\n    (x ∈ L → 3 * c ≥ 2 * 2 ^ m) ∧ (x ∉ L → 3 * c ≤ 2 ^ m)\n\ndef certificatesAM (time : ℕ → ℕ) (L : LanguageAM) : Prop :=\n  ∃ p : InputAM → Bool, polynomialTest p ∧ ∀ x : WordAM,\n    x ∈ L ↔ ∃ w : MessageAM (time x.length), p (x, List.ofFn w, []) = true\n\ndef nondetExp (L : LanguageAM) : Prop :=\n  ∃ a : ℕ, certificatesAM (fun n => 2 ^ ((n+1)*a)) L\n\ndef nondetPoly (L : LanguageAM) : Prop :=\n  ∃ a : ℕ, certificatesAM (fun n => (n+2)^a) L\n\nabbrev GateAM := ℕ × ℕ × (Bool → Bool → Bool)\n\ndef runAM : List GateAM → WordAM → WordAM\n  | [], w => w\n  | (i,j,b) :: gs, w => runAM gs (w ++ [b (w.getD i false) (w.getD j false)])\n\ndef agreesAM (L : LanguageAM) (n : ℕ) (c : List GateAM) : Prop :=\n  ∃ q valid out : ℕ, ∀ x : WordAM, x.length = n →\n    let r := fun a : MessageAM q => runAM c (x ++ List.ofFn a)\n    (∃ a, (r a).getD valid false = true) ∧\n    (∀ a, (r a).getD valid false = true → (x ∈ L ↔ (r a).getD out false = true))\n\ndef svHard : Prop :=\n  ∃ H : LanguageAM, nondetExp H ∧ nondetExp Hᶜ ∧\n    ∃ d : ℕ, d > 0 ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ c : List GateAM,\n      agreesAM H n c → c.length ≥ 2 ^ (n / d)\n\ndef wishpool_target_prop : Prop :=\n  svHard → ∀ L : LanguageAM, publicCoin L ↔ nondetPoly L",
+    "state": "preparing",
+    "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce"
+  },
+  "target_id": "proposition"
+}
