@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-062205-6A8F-ArthurMerlinGamesFromSingleValuedCircuitHardness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce",
+      "source": {
+        "revision": "b32d16cfb629805216c9e10561323f6f7e1b0a89",
+        "path": "README.md",
+        "sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
+        "authors": [
+          "Peter Bro Miltersen",
+          "N. V. Vinodchandran"
+        ],
+        "locator": "Open Problem Garden, node 454, Discussion, the result cited as MV99",
+        "prior_credit": "Peter Bro Miltersen and N. V. Vinodchandran prove this implication by constructing hitting sets. Open Problem Garden cites their result in the discussion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Suppose there are a language $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ and a constant $\\epsilon>0$ such that for every sufficiently large $n$, every single valued nondeterministic circuit computing $L$ at length $n$ has size at least $2^{\\epsilon n}$. Then $\\mathrm{AM}=\\mathrm{NP}$.",
+          "title": "Derandomizing Arthur Merlin games from single valued circuit lower bounds",
+          "value": "A formal proof would isolate the precise circuit assumption sufficient to remove public randomness."
+        },
+        "zh": {
+          "statement": "设存在语言 $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ 和常数 $\\epsilon>0$，使得对所有充分大的 $n$，每个在长度 $n$ 上计算 $L$ 的单值非确定性电路的规模都至少为 $2^{\\epsilon n}$。则 $\\mathrm{AM}=\\mathrm{NP}$。",
+          "title": "由单值非确定性电路下界去随机化阿瑟梅林博弈",
+          "value": "形式化证明可以确定消去公开随机性所需的这一充分条件。"
+        }
+      }
+    }
+  }
 }
