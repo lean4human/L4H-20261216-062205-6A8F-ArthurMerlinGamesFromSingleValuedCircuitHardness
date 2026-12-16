@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce",
-      "source": {
-        "revision": "b32d16cfb629805216c9e10561323f6f7e1b0a89",
-        "path": "README.md",
-        "sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
-        "authors": [
-          "Peter Bro Miltersen",
-          "N. V. Vinodchandran"
-        ],
-        "locator": "Open Problem Garden, node 454, Discussion, the result cited as MV99",
-        "prior_credit": "Peter Bro Miltersen and N. V. Vinodchandran prove this implication by constructing hitting sets. Open Problem Garden cites their result in the discussion."
-      },
       "reading": {
         "en": {
           "statement": "Suppose there are a language $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ and a constant $\\epsilon>0$ such that for every sufficiently large $n$, every single valued nondeterministic circuit computing $L$ at length $n$ has size at least $2^{\\epsilon n}$. Then $\\mathrm{AM}=\\mathrm{NP}$.",
@@ -36,7 +23,44 @@
           "title": "由单值非确定性电路下界去随机化阿瑟梅林博弈",
           "value": "形式化证明可以确定消去公开随机性所需的这一充分条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A common threshold applies to all larger lengths. Zero guesses are allowed. For an empty word, input padding still provides space for witnesses.",
+        "correspondence": {
+          "conclusion": "The implication quantifies over all binary languages, with the same acceptance conventions as the main question.",
+          "correspondence": "The three input strings are separated by two distinct-from-bit delimiters. A fixed finite stack machine runs in polynomial time in the encoded input length and outputs one Boolean. A common bound of the form (n+2)^d absorbs both string lengths by padding and ignoring surplus bits. This preserves the probabilities and both quantifier orders. The two inequalities count good random strings, with each counted once regardless of how many witnesses work.",
+          "definitions": "An exponential witness and polynomial time in the combined input length encode nondeterministic single exponential time. A computation transcript can be padded to the witness bound. Boolean gate tables give a finite complete basis. Only guessed bits referenced by gates or outputs matter, at most twice the number of gates plus two. A reference beyond the current wires returns a fixed false bit. This can be provided by one additional gate. The circuit size counts the length of its gate list.",
+          "hypotheses": "Any positive real exponent dominates the reciprocal of some positive integer. Conversely floor division by d dominates n divided by twice d for n at least twice d. Constant factor changes of gate basis can thus be absorbed.",
+          "reviewer": "site-review-dDrR0SBVYViNP1T7IW00YGHYDb2lSiWVExR87lwyMlw",
+          "scope": "Use Theorem 5 of the BRICS report cited by title and authors, with a worst case lower bound at every sufficiently large length.",
+          "source_statement": "Suppose there are a language $L\\in\\mathrm{NE}\\cap\\mathrm{coNE}$ and a constant $\\epsilon>0$ such that for every sufficiently large $n$, every single valued nondeterministic circuit computing $L$ at length $n$ has size at least $2^{\\epsilon n}$. Then $\\mathrm{AM}=\\mathrm{NP}$."
+        },
+        "dependencies": "Finite Boolean words, uniform polynomial time via Mathlib stack machines and counting on finite function types.",
+        "domains": "Binary languages. The assumed hard language and the arbitrary language in the conclusion are quantified separately.",
+        "evidence": {
+          "audit_sha256": "77ffa47e844403c3550b369d0dad10ee99f09a8a73f3a5aa64a0fa50752a0b90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30c2303275bd72cd59a5a4c7a3034c572f5e3430053440b8444627c46833c73e"
+        },
+        "nonvacuity": "The two output model is realized for the identity bit by an always enabled flag and the input wire. Existence of the hard language is deliberately conditional.",
+        "preparer": "site-publication-b32d16cfb629805216c9e10561323f6f7e1b0a89",
+        "reviewer": "site-review-dDrR0SBVYViNP1T7IW00YGHYDb2lSiWVExR87lwyMlw",
+        "source_sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
+        "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce"
+      },
+      "source": {
+        "authors": [
+          "Peter Bro Miltersen",
+          "N. V. Vinodchandran"
+        ],
+        "locator": "Open Problem Garden, node 454, Discussion, the result cited as MV99",
+        "path": "README.md",
+        "prior_credit": "Peter Bro Miltersen and N. V. Vinodchandran prove this implication by constructing hitting sets. Open Problem Garden cites their result in the discussion.",
+        "revision": "b32d16cfb629805216c9e10561323f6f7e1b0a89",
+        "sha256": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba"
+      },
+      "state": "ready",
+      "target_digest": "97feac92b58c102ca245261fa2ac2b72f6f042328cf70a37a698aa61d51d7dce"
     }
   }
 }
