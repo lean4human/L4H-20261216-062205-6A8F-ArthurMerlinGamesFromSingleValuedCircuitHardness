@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive denominator ensures an exponential rate. Finite small lengths can be excluded by increasing the threshold of the hardness condition.",
+      "clause": "hardness",
+      "conclusion": "Under the hardness assumption the two language classes agree via an equivalence for each binary language, matching the cited implication.",
+      "definitions": "The assumption uses a language and its complement with exponential certificates and a lower bound against single-valued circuits at every sufficiently large length.",
+      "dependencies": "Finite Boolean gate tables give a complete basis. Each used nondeterministic input can be charged to a gate port or an output, so free unused guesses do not change the exponent.",
+      "hypotheses": "Both language membership and nonmembership have exponential certificates. Every flagged guess computes the right answer, and some flag is attained per input.",
+      "nonvacuity": "The single-valued definition allows ordinary deterministic circuits by using an always-valid flag. The hardness assumption rules out sufficiently small ones.",
+      "quantifiers": "A hardness witness language and its length threshold are existential. Above the threshold the lower bound applies to every correct circuit.",
+      "scope_and_credit": "The fixed discussion cites the result conditionally. Theorem five of the 1999 BRICS report states the two-sided single-valued lower-bound assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive denominator ensures an exponential rate. Finite small lengths can be excluded by increasing the threshold of the hardness condition.",
+      "clause": "equality",
+      "conclusion": "Under the hardness assumption the two language classes agree via an equivalence for each binary language, matching the cited implication.",
+      "definitions": "The equivalence applies separately to each language. Public-coin bounded error and existence of a polynomial certificate are the two membership predicates.",
+      "dependencies": "Finite Boolean gate tables give a complete basis. Each used nondeterministic input can be charged to a gate port or an output, so free unused guesses do not change the exponent.",
+      "hypotheses": "Both language membership and nonmembership have exponential certificates. Every flagged guess computes the right answer, and some flag is attained per input.",
+      "nonvacuity": "The single-valued definition allows ordinary deterministic circuits by using an always-valid flag. The hardness assumption rules out sufficiently small ones.",
+      "quantifiers": "A hardness witness language and its length threshold are existential. Above the threshold the lower bound applies to every correct circuit.",
+      "scope_and_credit": "The fixed discussion cites the result conditionally. Theorem five of the 1999 BRICS report states the two-sided single-valued lower-bound assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive denominator ensures an exponential rate. Finite small lengths can be excluded by increasing the threshold of the hardness condition.",
+      "clause": "reference",
+      "conclusion": "Under the hardness assumption the two language classes agree via an equivalence for each binary language, matching the cited implication.",
+      "definitions": "The flag must be attainable for every input. On every guess that raises it, the real output agrees with membership. This is the single-valued condition.",
+      "dependencies": "Finite Boolean gate tables give a complete basis. Each used nondeterministic input can be charged to a gate port or an output, so free unused guesses do not change the exponent.",
+      "hypotheses": "Both language membership and nonmembership have exponential certificates. Every flagged guess computes the right answer, and some flag is attained per input.",
+      "nonvacuity": "The single-valued definition allows ordinary deterministic circuits by using an always-valid flag. The hardness assumption rules out sufficiently small ones.",
+      "quantifiers": "A hardness witness language and its length threshold are existential. Above the threshold the lower bound applies to every correct circuit.",
+      "scope_and_credit": "The fixed discussion cites the result conditionally. Theorem five of the 1999 BRICS report states the two-sided single-valued lower-bound assumption.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30c2303275bd72cd59a5a4c7a3034c572f5e3430053440b8444627c46833c73e",
+  "repository": "lean4human/L4H-20261216-062205-6A8F-ArthurMerlinGamesFromSingleValuedCircuitHardness",
+  "reviewer_operation": "site-review-dDrR0SBVYViNP1T7IW00YGHYDb2lSiWVExR87lwyMlw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem five in the BRICS report uses the same eventual single-valued circuit bound and exponential certificate conditions. A positive reciprocal integer exponent and floor division preserve the existence of a positive exponential rate. The frozen statement binds all parameters using the explicit language, verifier and encoding definitions. The conditional equality is an independent result with an explicit hypothesis and exact conclusion. It is the result cited in the fixed discussion.",
+  "source_digest": "1684d577855a92568a9b3297679b06ca036077089a1dd7cc5730bc1bb804faba",
+  "target_id": "proposition"
+}
